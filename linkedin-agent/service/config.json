@@ -1,0 +1,13 @@
+{
+  "port": 8787,
+  "digestIntervalCron": "0 8,18 * * *",
+  "sendEmptyDigest": false,
+  "relevanceThreshold": 60,
+  "retentionDays": 7,
+  "classifyConcurrency": 2,
+  "ollama": {
+    "baseUrl": "http://localhost:11434",
+    "model": "llama3.1:8b",
+    "timeoutMs": 60000
+  }
+}

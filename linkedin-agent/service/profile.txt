@@ -1,0 +1,24 @@
+# Your profile — the relevance "brain".
+# Everything below the line is read verbatim into the LLM prompt. Edit freely;
+# no special format required. The more specific you are, the better the filtering.
+# Lines starting with "#" are ignored.
+# ---------------------------------------------------------------------------
+
+I am a Senior Software Engineer with 8 years of experience.
+
+Core stack: Python, Go, PostgreSQL, AWS, Docker, Kubernetes.
+Domains I know well: fintech, payments, backend/distributed systems.
+
+What I am looking for:
+- Seniority: Senior, Staff, or Lead / Principal engineer roles.
+- Work mode: Remote-first (or hybrid in <CITY>). Open to relocation only for <...>.
+- Company stage: Series B onward, or established product companies.
+
+Strong fit (boost relevance):
+- Backend / platform / infrastructure roles using my core stack.
+- Fintech, payments, or data-intensive products.
+
+Poor fit (lower relevance):
+- Pure frontend, mobile-only, or junior/internship roles.
+- Contract/very short-term gigs.
+- Roles requiring on-site presence outside <CITY>.

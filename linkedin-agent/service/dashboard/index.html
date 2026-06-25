@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkedIn Hiring Agent</title>
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --line:#334155; --text:#e2e8f0; --muted:#94a3b8;
+            --accent:#38bdf8; --green:#22c55e; --amber:#eab308; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+           background:var(--bg); color:var(--text); }
+    header { padding:20px 28px; border-bottom:1px solid var(--line);
+             display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+    h1 { font-size:18px; margin:0; }
+    .muted { color:var(--muted); }
+    main { padding:24px 28px; max-width:1100px; margin:auto; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; margin-bottom:26px; }
+    .stat { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
+    .stat .num { font-size:28px; font-weight:700; }
+    .stat .label { color:var(--muted); font-size:12px; margin-top:4px; text-transform:uppercase; letter-spacing:.04em; }
+    .panels { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:26px; }
+    @media (max-width:760px){ .panels{ grid-template-columns:1fr; } }
+    .panel { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; }
+    .panel h3 { margin:0 0 12px; font-size:13px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+    .bar-row { display:flex; align-items:center; gap:8px; margin:6px 0; font-size:13px; }
+    .bar-row .name { width:130px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .bar-track { flex:1; background:#0b1220; border-radius:6px; height:10px; overflow:hidden; }
+    .bar-fill { height:100%; background:var(--accent); }
+    .bar-row .n { width:30px; text-align:right; color:var(--muted); }
+    .controls { display:flex; gap:12px; align-items:center; margin-bottom:14px; flex-wrap:wrap; }
+    button { background:var(--accent); color:#06283d; border:none; border-radius:8px; padding:8px 14px;
+             font-weight:600; cursor:pointer; }
+    button.ghost { background:transparent; color:var(--text); border:1px solid var(--line); }
+    input[type=range]{ accent-color:var(--accent); }
+    table { width:100%; border-collapse:collapse; }
+    th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); font-size:14px; vertical-align:top; }
+    th { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+    .pill { border-radius:999px; padding:2px 10px; font-size:12px; font-weight:700; color:#06283d; }
+    .post-text { color:var(--muted); font-size:12px; max-width:340px; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .empty { text-align:center; color:var(--muted); padding:40px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>🎯 LinkedIn Hiring Agent</h1>
+      <div class="muted" id="lastInfo" style="font-size:12px;margin-top:4px;">loading…</div>
+    </div>
+    <div class="controls" style="margin:0;">
+      <button class="ghost" id="refreshBtn">Refresh</button>
+      <button id="digestBtn">Send digest now</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid" id="stats"></div>
+
+    <div class="panels">
+      <div class="panel">
+        <h3>Scraped per day (last 7d)</h3>
+        <div id="perDay"></div>
+      </div>
+      <div class="panel">
+        <h3>Relevance distribution (hiring posts)</h3>
+        <div id="histogram"></div>
+      </div>
+      <div class="panel">
+        <h3>Top companies</h3>
+        <div id="topCompanies"></div>
+      </div>
+      <div class="panel">
+        <h3>Top roles</h3>
+        <div id="topRoles"></div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <strong>Relevant posts</strong>
+      <span class="muted">min relevance:</span>
+      <input type="range" id="minRange" min="0" max="100" step="5" value="0" />
+      <span id="minVal">0%</span>
+    </div>
+
+    <div class="panel" style="padding:0;">
+      <table>
+        <thead>
+          <tr><th>Match</th><th>Company / Role</th><th>Post</th><th>Reason</th><th>When</th><th>Links</th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty" id="emptyMsg" style="display:none;">No posts yet. Keep LinkedIn open with the extension running.</div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>LinkedIn Hiring Agent — Settings</title>
+  <style>
+    body { font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif; max-width:480px;
+           margin:40px auto; padding:0 20px; color:#1e293b; }
+    h1 { font-size:18px; }
+    label { display:block; margin:18px 0 6px; font-weight:600; font-size:14px; }
+    input { width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; }
+    .hint { color:#64748b; font-size:12px; margin-top:4px; }
+    button { margin-top:22px; background:#0ea5e9; color:#fff; border:none; border-radius:8px;
+             padding:10px 18px; font-weight:600; cursor:pointer; }
+    .saved { color:#16a34a; margin-left:12px; font-size:13px; }
+  </style>
+</head>
+<body>
+  <h1>LinkedIn Hiring Agent — Settings</h1>
+
+  <label for="serviceUrl">Local service URL</label>
+  <input id="serviceUrl" placeholder="http://localhost:8787" />
+  <div class="hint">Where the companion service runs. Default: http://localhost:8787</div>
+
+  <label for="ingestToken">Ingest token</label>
+  <input id="ingestToken" placeholder="must match INGEST_TOKEN in service/.env" />
+  <div class="hint">Shared secret. Must equal INGEST_TOKEN in the service's .env file.</div>
+
+  <button id="save">Save</button>
+  <span class="saved" id="saved" style="display:none;">Saved ✓</span>
+
+  <script src="options.js"></script>
+</body>
+</html>
